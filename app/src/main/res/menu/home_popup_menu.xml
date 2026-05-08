@@ -1,0 +1,11 @@
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/menu_open_game"
+        android:title="@string/start_game" />
+    <item
+        android:id="@+id/menu_open_rank"
+        android:title="@string/open_rank" />
+    <item
+        android:id="@+id/menu_show_difficulty"
+        android:title="@string/show_current_difficulty" />
+</menu>

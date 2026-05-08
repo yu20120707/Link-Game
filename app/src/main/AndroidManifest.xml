@@ -24,6 +24,10 @@
             android:label="@string/app_name" >
         </activity>
         <activity
+            android:name="com.mh.match.NavigationActivity"
+            android:label="@string/app_name" >
+        </activity>
+        <activity
             android:name="com.mh.match.WelcomeActivity"
             android:label="@string/app_name" >
             <intent-filter>
@@ -41,6 +45,16 @@
             android:name="com.mh.match.testActivity"
             android:label="@string/app_name" >
         </activity>
+        <service android:name="com.mh.match.DemoMusicService" />
+        <receiver android:name="com.mh.match.DemoBroadcastReceiver">
+            <intent-filter>
+                <action android:name="com.mh.match.PHASE_DEMO_BROADCAST" />
+            </intent-filter>
+        </receiver>
+        <provider
+            android:name="com.mh.match.ScoreProvider"
+            android:authorities="com.mh.match.provider"
+            android:exported="false" />
     </application>
 
 </manifest>

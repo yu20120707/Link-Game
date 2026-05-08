@@ -13,7 +13,7 @@ public class WelcomeActivity extends Activity {
 	protected void onCreate(Bundle savedInstanceState) {
 		super.onCreate(savedInstanceState);
 		setContentView(R.layout.activity_welcome);
-		final Intent intent = new Intent(this, MainActivity.class); // 你要转向的Activity
+		final Intent intent = new Intent(this, NavigationActivity.class);
 		timer = new Timer();
 		TimerTask task = new TimerTask() {
 			@Override
