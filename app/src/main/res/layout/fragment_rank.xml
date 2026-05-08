@@ -1,38 +1,43 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:gravity="center_horizontal"
-    android:orientation="vertical"
-    android:padding="24dp">
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:padding="18dp">
 
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:gravity="center"
         android:text="@string/rank_fragment_title"
-        android:textSize="22sp"
+        android:textColor="@color/wood_text"
+        android:textSize="24sp"
         android:textStyle="bold" />
 
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:gravity="center"
+        android:layout_marginTop="8dp"
         android:text="@string/rank_fragment_desc"
-        android:textSize="16sp" />
+        android:textColor="@color/wood_muted"
+        android:textSize="15sp" />
 
     <Button
         android:id="@+id/btn_fragment_rank_detail"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="24dp"
-        android:text="@string/open_rank" />
+        android:layout_marginTop="18dp"
+        android:background="@drawable/bg_primary_button"
+        android:text="@string/open_rank"
+        android:textAllCaps="false"
+        android:textColor="@color/wood_white" />
 
     <Button
         android:id="@+id/btn_fragment_provider_query"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:text="@string/query_provider_data" />
+        android:layout_marginTop="10dp"
+        android:background="@drawable/bg_secondary_button"
+        android:text="@string/query_provider_data"
+        android:textAllCaps="false"
+        android:textColor="@color/wood_text" />
 
 </LinearLayout>

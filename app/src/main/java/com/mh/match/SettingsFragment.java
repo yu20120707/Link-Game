@@ -55,24 +55,24 @@ public class SettingsFragment extends Fragment implements View.OnClickListener {
             return;
         }
         SharedPreferences preferences = getActivity().getSharedPreferences(CoursePrefs.PREF_NAME, Context.MODE_PRIVATE);
-        String difficulty = preferences.getString(CoursePrefs.KEY_DIFFICULTY, "normal");
+        String difficulty = preferences.getString(CoursePrefs.KEY_DIFFICULTY, CoursePrefs.DIFFICULTY_NORMAL);
         boolean bgmEnabled = preferences.getBoolean(CoursePrefs.KEY_BGM, true);
         boolean soundEnabled = preferences.getBoolean(CoursePrefs.KEY_SOUND, true);
 
-        simpleButton.setChecked("simple".equals(difficulty));
-        normalButton.setChecked("normal".equals(difficulty));
-        hardButton.setChecked("hard".equals(difficulty));
+        simpleButton.setChecked(CoursePrefs.DIFFICULTY_SIMPLE.equals(difficulty));
+        normalButton.setChecked(CoursePrefs.DIFFICULTY_NORMAL.equals(difficulty));
+        hardButton.setChecked(CoursePrefs.DIFFICULTY_HARD.equals(difficulty));
         bgmCheckBox.setChecked(bgmEnabled);
         soundCheckBox.setChecked(soundEnabled);
     }
 
     private String getSelectedDifficulty() {
         if (simpleButton.isChecked()) {
-            return "simple";
+            return CoursePrefs.DIFFICULTY_SIMPLE;
         }
         if (hardButton.isChecked()) {
-            return "hard";
+            return CoursePrefs.DIFFICULTY_HARD;
         }
-        return "normal";
+        return CoursePrefs.DIFFICULTY_NORMAL;
     }
 }

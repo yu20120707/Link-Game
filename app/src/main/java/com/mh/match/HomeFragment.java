@@ -51,7 +51,7 @@ public class HomeFragment extends Fragment implements View.OnClickListener, Popu
             return;
         }
         if (v.getId() == R.id.btn_fragment_start_game) {
-            Toast.makeText(getActivity(), getString(R.string.current_difficulty_toast, getDifficultyLabel()), Toast.LENGTH_SHORT).show();
+            Toast.makeText(getActivity(), getDifficultyToastText(), Toast.LENGTH_SHORT).show();
             startActivity(new Intent(getActivity(), MainActivity.class));
         } else if (v.getId() == R.id.btn_fragment_open_rank) {
             startActivity(new Intent(getActivity(), RankActivity.class));
@@ -90,7 +90,7 @@ public class HomeFragment extends Fragment implements View.OnClickListener, Popu
             startActivity(new Intent(getActivity(), RankActivity.class));
             return true;
         } else if (item.getItemId() == R.id.menu_show_difficulty) {
-            Toast.makeText(getActivity(), getString(R.string.current_difficulty_toast, getDifficultyLabel()), Toast.LENGTH_SHORT).show();
+            Toast.makeText(getActivity(), getDifficultyToastText(), Toast.LENGTH_SHORT).show();
             return true;
         }
         return false;
@@ -100,7 +100,24 @@ public class HomeFragment extends Fragment implements View.OnClickListener, Popu
         if (getActivity() == null || difficultyText == null) {
             return;
         }
-        difficultyText.setText(getString(R.string.current_difficulty_label, getDifficultyLabel()));
+        difficultyText.setText(getString(
+                R.string.current_difficulty_label,
+                getDifficultyLabel(),
+                CoursePrefs.getIconTypeCount(getActivity()),
+                CoursePrefs.getTotalTime(getActivity())
+        ));
+    }
+
+    private String getDifficultyToastText() {
+        if (getActivity() == null) {
+            return getString(R.string.current_difficulty_toast, getString(R.string.difficulty_normal), 12, 110);
+        }
+        return getString(
+                R.string.current_difficulty_toast,
+                getDifficultyLabel(),
+                CoursePrefs.getIconTypeCount(getActivity()),
+                CoursePrefs.getTotalTime(getActivity())
+        );
     }
 
     private String getDifficultyLabel() {
@@ -108,10 +125,10 @@ public class HomeFragment extends Fragment implements View.OnClickListener, Popu
             return getString(R.string.difficulty_normal);
         }
         SharedPreferences preferences = getActivity().getSharedPreferences(CoursePrefs.PREF_NAME, Context.MODE_PRIVATE);
-        String difficulty = preferences.getString(CoursePrefs.KEY_DIFFICULTY, "normal");
-        if ("simple".equals(difficulty)) {
+        String difficulty = preferences.getString(CoursePrefs.KEY_DIFFICULTY, CoursePrefs.DIFFICULTY_NORMAL);
+        if (CoursePrefs.DIFFICULTY_SIMPLE.equals(difficulty)) {
             return getString(R.string.difficulty_simple);
-        } else if ("hard".equals(difficulty)) {
+        } else if (CoursePrefs.DIFFICULTY_HARD.equals(difficulty)) {
             return getString(R.string.difficulty_hard);
         }
         return getString(R.string.difficulty_normal);

@@ -2,6 +2,7 @@ package com.mh.match;
 
 import android.app.Activity;
 import android.app.Fragment;
+import android.graphics.Color;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -63,6 +64,16 @@ public class NavigationActivity extends Activity implements View.OnClickListener
         btnGuide.setEnabled(true);
         btnSettings.setEnabled(true);
         btnRank.setEnabled(true);
+        btnHome.setBackgroundResource(R.drawable.bg_secondary_button);
+        btnGuide.setBackgroundResource(R.drawable.bg_secondary_button);
+        btnSettings.setBackgroundResource(R.drawable.bg_secondary_button);
+        btnRank.setBackgroundResource(R.drawable.bg_secondary_button);
+        btnHome.setTextColor(Color.parseColor("#3F2D21"));
+        btnGuide.setTextColor(Color.parseColor("#3F2D21"));
+        btnSettings.setTextColor(Color.parseColor("#3F2D21"));
+        btnRank.setTextColor(Color.parseColor("#3F2D21"));
         selected.setEnabled(false);
+        selected.setBackgroundResource(R.drawable.bg_primary_button);
+        selected.setTextColor(Color.parseColor("#FFFDF9"));
     }
 }

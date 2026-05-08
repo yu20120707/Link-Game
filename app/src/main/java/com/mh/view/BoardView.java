@@ -46,6 +46,10 @@ public class BoardView extends View {
 	 */
 	protected int iconCounts = 64;
 	/**
+	 * 当前难度使用的图标种类数
+	 */
+	protected int iconKindCount = 16;
+	/**
 	 * 界面上整个图片和View边界的空隙
 	 */
 	protected int delta;
@@ -89,6 +93,7 @@ public class BoardView extends View {
 		iconSize = width / (xCount + 2);		//设置小图标的宽度
 		delta = iconSize;
 		bitmap = Bitmap.createBitmap(screenWidth, screenWidth, Bitmap.Config.ARGB_8888);
+		iconKindCount = CoursePrefs.getIconTypeCount(context);
 
 		Resources r = getResources();
 		loadBitmaps(0, r.getDrawable(R.drawable.fruit_00));

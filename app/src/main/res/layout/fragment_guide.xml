@@ -6,22 +6,25 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="24dp">
+        android:padding="18dp">
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/guide_fragment_title"
-            android:textSize="22sp"
+            android:textColor="@color/wood_text"
+            android:textSize="24sp"
             android:textStyle="bold" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:lineSpacingExtra="4dp"
+            android:background="@drawable/bg_card_panel"
+            android:lineSpacingExtra="6dp"
             android:text="@string/guide_fragment_desc"
-            android:textSize="16sp" />
+            android:textColor="@color/wood_text"
+            android:textSize="15sp" />
     </LinearLayout>
 
 </ScrollView>

@@ -5,6 +5,7 @@ import java.io.IOException;
 import java.util.Timer;
 import java.util.TimerTask;
 import match.mh.audio.SoundPlayer;
+import com.mh.match.CoursePrefs;
 import com.mh.match.R;
 import android.annotation.SuppressLint;
 import android.content.Context;
@@ -19,6 +20,8 @@ public class GameView extends BoardView {
 
 	public GameView(Context context, int width) {
 		super(context, width);
+		totalTime = CoursePrefs.getTotalTime(context);
+		Time = totalTime;
 		initSound(context);
 		disruptLeftNum = disruptTotalNum;
 		tipLeftNum = tipTotalNum;
@@ -288,7 +291,7 @@ public class GameView extends BoardView {
 	public void initMap() {
 		for (int i = 0; i < yCount; i++) {
 			for (int j = 0; j < xCount; j++) {
-				map[i][j] = j / 4 + i * xCount / 4;
+				map[i][j] = (j / 4 + i * xCount / 4) % iconKindCount;
 			}
 		}
 		change();

@@ -1,66 +1,104 @@
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:padding="24dp">
+    android:layout_height="match_parent">
 
-    <TextView
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="@string/settings_fragment_title"
-        android:textSize="22sp"
-        android:textStyle="bold" />
+        android:orientation="vertical"
+        android:padding="18dp">
 
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:lineSpacingExtra="4dp"
-        android:text="@string/settings_fragment_desc"
-        android:textSize="16sp" />
-
-    <RadioGroup
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="20dp">
-
-        <RadioButton
-            android:id="@+id/radio_difficulty_simple"
-            android:layout_width="wrap_content"
+        <TextView
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/difficulty_simple" />
+            android:text="@string/settings_fragment_title"
+            android:textColor="@color/wood_text"
+            android:textSize="24sp"
+            android:textStyle="bold" />
 
-        <RadioButton
-            android:id="@+id/radio_difficulty_normal"
-            android:layout_width="wrap_content"
+        <TextView
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/difficulty_normal" />
+            android:layout_marginTop="8dp"
+            android:text="@string/settings_fragment_desc"
+            android:textColor="@color/wood_muted"
+            android:textSize="15sp" />
 
-        <RadioButton
-            android:id="@+id/radio_difficulty_hard"
-            android:layout_width="wrap_content"
+        <TextView
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/difficulty_hard" />
-    </RadioGroup>
+            android:layout_marginTop="14dp"
+            android:background="@drawable/bg_card_panel"
+            android:lineSpacingExtra="5dp"
+            android:text="@string/difficulty_hint"
+            android:textColor="@color/wood_text"
+            android:textSize="15sp" />
 
-    <CheckBox
-        android:id="@+id/checkbox_bgm"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:text="@string/setting_bgm_enabled" />
+        <RadioGroup
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/bg_card_panel">
 
-    <CheckBox
-        android:id="@+id/checkbox_sound"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/setting_sound_enabled" />
+            <RadioButton
+                android:id="@+id/radio_difficulty_simple"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:buttonTint="@color/wood_primary"
+                android:text="@string/difficulty_simple"
+                android:textColor="@color/wood_text" />
 
-    <Button
-        android:id="@+id/btn_save_settings"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="20dp"
-        android:text="@string/save_settings" />
+            <RadioButton
+                android:id="@+id/radio_difficulty_normal"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:buttonTint="@color/wood_primary"
+                android:text="@string/difficulty_normal"
+                android:textColor="@color/wood_text" />
 
-</LinearLayout>
+            <RadioButton
+                android:id="@+id/radio_difficulty_hard"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:buttonTint="@color/wood_primary"
+                android:text="@string/difficulty_hard"
+                android:textColor="@color/wood_text" />
+        </RadioGroup>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/bg_card_panel"
+            android:orientation="vertical">
+
+            <CheckBox
+                android:id="@+id/checkbox_bgm"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:buttonTint="@color/wood_primary"
+                android:text="@string/setting_bgm_enabled"
+                android:textColor="@color/wood_text" />
+
+            <CheckBox
+                android:id="@+id/checkbox_sound"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:buttonTint="@color/wood_primary"
+                android:text="@string/setting_sound_enabled"
+                android:textColor="@color/wood_text" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btn_save_settings"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:background="@drawable/bg_primary_button"
+            android:text="@string/save_settings"
+            android:textAllCaps="false"
+            android:textColor="@color/wood_white" />
+
+    </LinearLayout>
+
+</ScrollView>

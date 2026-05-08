@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="wood_text">#3F2D21</color>
+    <color name="wood_muted">#725B49</color>
+    <color name="wood_primary">#8B5E3C</color>
+    <color name="wood_primary_dark">#6F4729</color>
+    <color name="wood_card">#F3E5D2</color>
+    <color name="wood_card_soft">#F8EFE4</color>
+    <color name="wood_stroke">#C7A989</color>
+    <color name="wood_white">#FFFDF9</color>
+</resources>
